@@ -15,6 +15,7 @@ Gemini Live API を使ったリアルタイム音声チャット Tauri デスク
 - ストリーミング音声対話とリアルタイム字起こし。接続中はテキストでも送れる
 - 接続時に `~/.claude/voice-chat/briefing.json` と `system-prompt.md` を読んで System Instructions にする（無くても接続は続行）
 - 「CCに送信」: 会話を要約してプレビュー → 確認で `~/.claude/voice-chat/summary.md` と `conversation.md` に書き出し、BurntToast で通知。pyautogui 注入を有効にしていれば `~/.claude/scripts/kanade-send-to-cc.py`（このリポの外）で Claude Code に貼り付ける
+- 設定パネル: API キー・モデル・音声・pyautogui 注入の有効化
 - ウィンドウを閉じても終了せずトレイに残る（終了はトレイの「終了」）
 
 ## 開発
@@ -27,6 +28,7 @@ bun run dev          # Vite 開発サーバー（:5173）
 bun run build        # tsc -b && vite build
 bun run lint         # Biome
 bun run test         # vitest run
+bun run test:watch   # vitest（watch）
 bun run tauri dev    # Tauri デスクトップ起動
 bun run tauri build  # 実行中の OS 向けのインストーラを生成
 ```
